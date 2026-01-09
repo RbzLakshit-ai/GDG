@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Universal Resume Builder</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#fff;--accent:#0b6efd;--muted:#6b7280}
+    [data-theme="dark"]{--bg:#0f1724;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8;color:#e6eef8}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:var(--bg);color: #0b1220}
+    header{display:flex;align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(90deg,rgba(11,110,253,0.08),transparent)}
+    header h1{margin:0;font-size:18px}
+    .container{display:grid;grid-template-columns:360px 1fr 420px;gap:18px;padding:18px}
+    .panel{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 4px 18px rgba(11,10,30,0.04)}
+    .panel h2{margin:0 0 8px 0;font-size:14px}
+    label{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+    input[type=text], textarea, select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8;margin-top:6px;background:transparent}
+    textarea{min-height:70px;resize:vertical}
+    .small{font-size:12px;color:var(--muted)}
+    .row{display:flex;gap:8px}
+    button, .btn{background:var(--accent);color:#fff;padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+    .muted-btn{background:transparent;border:1px solid #e6eef8;color:var(--muted)}
+    .template-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tpl{border:1px dashed #e6eef8;padding:12px;border-radius:8px;cursor:pointer;min-width:120px}
+    .tpl.selected{border-style:solid;box-shadow:0 6px 20px rgba(11,110,253,0.08)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .preview-area{padding:12px;height:80vh;overflow:auto}
+    .resume{max-width:800px;margin:0 auto;background:linear-gradient(#fff,#fff);padding:22px;border-radius:6px}
+    .r-header{display:flex;justify-content:space-between;align-items:center}
+    .name{font-size:20px;font-weight:700}
+    .meta{font-size:12px;color:var(--muted)}
+    .section{margin-top:12px}
+    .bullets{margin:6px 0 0 16px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .footer-note{font-size:12px;color:var(--muted);margin-top:10px}
+    .toggle{margin-left:auto}
+    @media(max-width:1100px){.container{grid-template-columns:1fr;}}
+
+    /* ---------- PRINT STYLES (fixed) ---------- */
+    /* Important: previously the rule hid all .panel elements which included the preview panel
+       — resulting in a blank PDF. We'll hide only the non-preview panels and keep the preview visible. */
+    @media print{
+      body{background:#fff}
+      /* hide header and interactive controls */
+      header, .controls, .panel:not(.preview-area){display:none !important}
+      /* ensure the preview-area (which contains the resume) is visible and full-width */
+      .panel.preview-area{display:block !important; width:100% !important; margin:0; padding:0}
+      .preview-area{padding:0 !important}
+      .resume{box-shadow:none; max-width:800px; margin:0 auto}
+      /* tighten page margins */
+      @page{margin:18mm}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Universal Resume Builder</h1>
+    <div class="small">Professional, ATS-friendly resumes — templates, filters, tailoring & exports</div>
+    <div class="toggle">
+      <label class="small">Theme <input id="themeToggle" type="checkbox" style="margin-left:8px"></label>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left: Input Form -->
+    <div class="panel">
+      <h2>Profile & Personal Info</h2>
+      <label>Full name<input id="name" type="text" placeholder="Jane Doe"></label>
+      <label>Job title<input id="jobTitle" type="text" placeholder="Software Engineer"></label>
+      <label>Location<input id="location" type="text" placeholder="City, Country"></label>
+      <label>Email<input id="email" type="text" placeholder="email@example.com"></label>
+      <label>Phone<input id="phone" type="text" placeholder="+91 99999 99999"></label>
+      <label>Website / LinkedIn / GitHub (comma separated)<input id="links" type="text" placeholder="https://linkedin.com/in/... , https://github.com/... "></label>
+
+      <h2 style="margin-top:14px">Education / Work / Projects</h2>
+      <label>Education (one per line: Degree | College | Year)<textarea id="education" placeholder="B.Sc Computer Science | ABC University | 2024"></textarea></label>
+      <label>Work Experience (one per paragraph: Company | Role | Start–End | bullets seperated by ; )<textarea id="experience" placeholder="Acme Inc | Software Engineer | 2022–Present | developed X; improved Y"></textarea></label>
+      <label>Projects (one per line: Title — short description)<textarea id="projects" placeholder="SmartScheduler — scheduling app for students"></textarea></label>
+
+      <label>Skills (comma separated)<input id="skills" type="text" placeholder="JavaScript, Java, SQL, Communication"></label>
+      <label>Certifications (comma separated)<input id="certs" type="text" placeholder="AWS Certified, Coursera Machine Learning"></label>
+      <label>Languages & Hobbies (comma separated)<input id="langs" type="text" placeholder="English, Hindi — Chess, Photography"></label>
+
+      <h2 style="margin-top:14px">Professional Summary</h2>
+      <textarea id="summary" placeholder="Short 2–4 line professional summary"></textarea>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="generateBtn" class="btn">Generate Preview</button>
+        <button id="autosaveBtn" class="muted-btn">Save Locally</button>
+        <button id="clearBtn" class="muted-btn">Clear</button>
+      </div>
+
+      <div class="footer-note">Autosave to browser storage. Data never leaves your device unless you export.</div>
+    </div>
+
+    <!-- Middle: Preview & Templates -->
+    <div class="panel">
+      <h2>Templates & Profession Filters</h2>
+      <label class="small">Select profession filter</label>
+      <div class="filters" id="professionFilters">
+        <!-- will be filled by JS -->
+      </div>
+
+      <label class="small">Choose template</label>
+      <div class="template-preview" id="templates">
+        <div class="tpl selected" data-tpl="minimal">Minimal</div>
+        <div class="tpl" data-tpl="modern">Modern</div>
+        <div class="tpl" data-tpl="creative">Creative</div>
+        <div class="tpl" data-tpl="academic">Academic</div>
+      </div>
+
+      <div class="controls">
+        <button id="downloadPDF" class="btn">Export PDF</button>
+        <button id="downloadDoc" class="btn">Export DOC</button>
+        <button id="downloadTXT" class="btn">Export TXT</button>
+        <button id="generateCover" class="btn">Generate Cover Letter</button>
+        <button id="jobMatchBtn" class="muted-btn">Job Tailoring / Match</button>
+      </div>
+
+      <label class="small" style="margin-top:10px">Upload job description (paste text)</label>
+      <textarea id="jobDesc" placeholder="Paste JD here to tailor bullets and compute match score"></textarea>
+
+      <h2 style="margin-top:10px">AI Suggestions (local)</h2>
+      <div class="small">This local assistant provides suggested action verbs, bullets, and keyword-match score — for production you'd wire a server-side AI or use a safe API.</div>
+      <div style="margin-top:8px">
+        <button id="suggestBullets" class="btn">Suggest Bullets</button>
+        <button id="highlightKeywords" class="muted-btn">Show JD Keywords</button>
+      </div>
+
+      <h2 style="margin-top:10px">ATS Score</h2>
+      <div id="matchScore" style="font-weight:700">—</div>
+    </div>
+
+    <!-- Right: Live Preview & Settings -->
+    <div class="panel preview-area">
+      <h2>Live Preview</h2>
+      <div id="preview" class="resume">
+        <!-- rendered resume -->
+      </div>
+    </div>
+  </div>
+  <script src="resume/resume.js"></script>
+</body>
+</html>

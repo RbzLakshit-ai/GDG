@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Prep Zone - AI Interview Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-prep-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Student Prep Zone</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="prep-zone-container">
+            <div class="prep-zone-header">
+                <h1>AI-Powered Interview Preparation</h1>
+                <p>Master your interview skills with our intelligent AI assistants</p>
+            </div>
+
+            <!-- AI Assistant Cards -->
+            <div class="ai-assistants-grid">
+                <!-- AI Chatbot Card -->
+                <div class="ai-card chatbot-card">
+                    <div class="ai-card-header">
+                        <div class="ai-icon chatbot-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>AI Interview Chatbot</h3>
+                        <p>Practice with text-based interview questions and get instant feedback</p>
+                    </div>
+                    <div class="ai-card-features">
+                        <ul>
+                            <li>📝 Practice common interview questions</li>
+                            <li>💡 Get personalized feedback</li>
+                            <li>🎯 Targeted preparation by role</li>
+                            <li>📊 Track your progress</li>
+                        </ul>
+                    </div>
+                    <div class="ai-card-actions">
+                        <button onclick="openChatbot()" class="ai-btn primary">Start Chat Session</button>
+                    </div>
+                </div>
+
+                <!-- AI Voice Assistant Card -->
+                <div class="ai-card voice-assistant-card">
+                    <div class="ai-card-header">
+                        <div class="ai-icon voice-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C10.3431 2 9 3.34315 9 5V12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12V5C15 3.34315 13.6569 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19 10V12C19 16.4183 15.4183 20 11 20H9C4.58172 20 1 16.4183 1 12V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 21L16 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 17V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>AI Voice Interview Coach</h3>
+                        <p>Realistic voice-based mock interviews with speech analysis</p>
+                    </div>
+                    <div class="ai-card-features">
+                        <ul>
+                            <li>🎤 Voice-to-voice interaction</li>
+                            <li>🗣️ Speech pattern analysis</li>
+                            <li>⏱️ Real-time interview simulation</li>
+                            <li>📈 Communication skill assessment</li>
+                        </ul>
+                    </div>
+                    <div class="ai-card-actions">
+                        <button onclick="openVoiceAssistant()" class="ai-btn secondary">Start Voice Interview</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sessions -->
+            <div class="recent-sessions">
+                <h2>Recent Practice Sessions</h2>
+                <div class="sessions-list" id="sessions-list">
+                    <div class="session-item">
+                        <div class="session-icon">💬</div>
+                        <div class="session-info">
+                            <h4>Technical Interview Practice</h4>
+                            <p>Chatbot session - 15 questions completed</p>
+                            <small>2 hours ago</small>
+                        </div>
+                        <div class="session-score">Score: 85%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Modal -->
+    <div id="chatbot-modal" class="modal ai-modal">
+        <div class="modal-content chatbot-modal-content">
+            <div class="modal-header">
+                <h2>🤖 AI Interview Chatbot</h2>
+                <span class="close" onclick="closeChatbot()">&times;</span>
+            </div>
+            <div class="chatbot-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI interview coach. Let's start with some questions to prepare you for your dream job. What type of role are you preparing for?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your answer..." onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendChatMessage()" class="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Voice Assistant Modal -->
+    <div id="voice-assistant-modal" class="modal ai-modal">
+        <div class="modal-content voice-modal-content">
+            <div class="modal-header">
+                <h2>🎤 AI Voice Interview Coach</h2>
+                <span class="close" onclick="closeVoiceAssistant()">&times;</span>
+            </div>
+            <div class="voice-assistant-container">
+                <div class="voice-status" id="voice-status">
+                    <div class="voice-avatar">
+                        <div class="pulse-ring"></div>
+                        <div class="avatar-icon">🎤</div>
+                    </div>
+                    <h3 id="voice-status-text">Ready to start your mock interview</h3>
+                    <p id="voice-instruction">Click the microphone to begin speaking</p>
+                </div>
+                
+                <div class="voice-controls">
+                    <button id="start-voice-btn" onclick="startVoiceInterview()" class="voice-btn start">🎤 Start Interview</button>
+                    <button id="stop-voice-btn" onclick="stopVoiceInterview()" class="voice-btn stop" style="display: none;">⏹️ Stop</button>
+                </div>
+                
+                <div class="voice-transcript" id="voice-transcript">
+                    <h4>Interview Transcript:</h4>
+                    <div class="transcript-content" id="transcript-content">
+                        <p class="transcript-line ai"><strong>AI Coach:</strong> Welcome to your mock interview! Let's start with a simple question: Can you tell me about yourself?</p>
+                    </div>
+                </div>
+                
+                <div class="voice-feedback" id="voice-feedback" style="display: none;">
+                    <h4>AI Feedback:</h4>
+                    <div class="feedback-content" id="feedback-content">
+                        <!-- Feedback will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/prepzone.js"></script>
+</body>
+</html>

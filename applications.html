@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Applications - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Student Applications</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="applications-container">
+            <div class="applications-header">
+                <h1>Manage Applications</h1>
+                <p>Review and manage student internship applications</p>
+                
+                <div class="filter-section">
+                    <select id="status-filter" onchange="filterApplications()">
+                        <option value="all">All Applications</option>
+                        <option value="pending">Pending</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <input type="text" id="search-applications" placeholder="Search by internship title..." onkeyup="searchApplications()">
+                </div>
+            </div>
+
+            <div id="applications-grid" class="applications-grid">
+                <!-- Applications will be dynamically loaded here -->
+                <div class="no-applications" id="no-applications">
+                    <h3>No applications found</h3>
+                    <p>Students haven't applied for any internships yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="application-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Application Details</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="applicant-info">
+                    <h3 id="modal-student-name"></h3>
+                    <p id="modal-student-email"></p>
+                </div>
+                <div class="internship-info">
+                    <h4 id="modal-internship-title"></h4>
+                    <p id="modal-organisation"></p>
+                </div>
+                <div class="application-details">
+                    <p><strong>Applied on:</strong> <span id="modal-applied-date"></span></p>
+                    <p><strong>Status:</strong> <span id="modal-status" class="status-badge"></span></p>
+                </div>
+                <div class="application-message">
+                    <h4>Cover Letter</h4>
+                    <p id="modal-cover-letter"></p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="accept-btn" onclick="updateApplicationStatus('accepted')">Accept</button>
+                <button class="reject-btn" onclick="updateApplicationStatus('rejected')">Reject</button>
+                <button class="close-btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample Template for Applications (will be populated by JavaScript) -->
+    <template id="application-template">
+        <div class="internship-card" data-internship-id="">
+            <div class="internship-header">
+                <h3 class="internship-title"></h3>
+                <span class="organisation"></span>
+                <div class="internship-stats">
+                    <span class="seats-info">Available Seats: <strong class="available-seats"></strong></span>
+                    <span class="applications-count">Applications: <strong class="total-applications"></strong></span>
+                </div>
+            </div>
+            
+            <div class="applications-list">
+                <!-- Individual applications will be added here -->
+            </div>
+        </div>
+    </template>
+
+    <template id="individual-application-template">
+        <div class="application-item" data-application-id="">
+            <div class="applicant-summary">
+                <div class="applicant-info">
+                    <h4 class="applicant-name"></h4>
+                    <p class="applicant-email"></p>
+                    <small class="applied-date"></small>
+                </div>
+                <div class="application-status">
+                    <span class="status-badge"></span>
+                </div>
+            </div>
+            <div class="application-actions">
+                <button class="view-btn" onclick="viewApplication()">View Details</button>
+                <button class="accept-btn" onclick="quickAccept()">Accept</button>
+                <button class="reject-btn" onclick="quickReject()">Reject</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/applications.js"></script>
+</body>
+</html>

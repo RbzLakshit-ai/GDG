@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Internship Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Student Dashboard</h2>
+            </div>
+            <div class="nav-actions">
+                <span class="welcome-msg">Welcome, <span id="student-name">Student</span>!</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>Your Career Journey Starts Here</h1>
+                <p>Explore internships, build your skills, and advance your career</p>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card featured" onclick="navigateTo('explore-internships.html')">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 16V8A2 2 0 0 0 19 6H5A2 2 0 0 0 3 8V16A2 2 0 0 0 5 18H19A2 2 0 0 0 21 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Explore Internships</h3>
+                    <p>Discover exciting internship opportunities and apply filters to find your perfect match</p>
+                    <div class="card-badge">Popular</div>
+                </div>
+
+                <div class="card" onclick="navigateTo('search-roadmaps.html')">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Search Roadmaps</h3>
+                    <p>Find career roadmaps and learning paths tailored to your interests</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('portfolio.html')">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17 5H9.5A3.5 3.5 0 0 0 6 8.5V15.5A3.5 3.5 0 0 0 9.5 19H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Make Your Portfolio</h3>
+                    <p>Create and showcase your professional portfolio to stand out</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('resume.html')">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6A2 2 0 0 0 4 4V20A2 2 0 0 0 6 22H18A2 2 0 0 0 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Create Resume</h3>
+                    <p>Build a professional resume with our easy-to-use templates</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('prepzone.html')">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 3H8A4 4 0 0 1 12 7A4 4 0 0 1 16 3H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 3V19A2 2 0 0 0 4 21H9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 3V19A2 2 0 0 1 20 21H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 7V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Student Prep Zone</h3>
+                    <p>Access study materials, practice tests, and interview preparation</p>
+                </div>
+            </div>
+
+            <div class="student-stats">
+                <h2>Your Progress</h2>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3 id="applications-submitted">0</h3>
+                        <p>Applications Submitted</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="applications-accepted">0</h3>
+                        <p>Applications Accepted</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="profile-completion">25%</h3>
+                        <p>Profile Completion</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activities">
+                <h2>Recent Activities</h2>
+                <div class="activities-list" id="activities-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div class="activity-content">
+                            <p>Welcome to the Internship Portal!</p>
+                            <small>Start by exploring available internships</small>
+                        </div>
+                        <div class="activity-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

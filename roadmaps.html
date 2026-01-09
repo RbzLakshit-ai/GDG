@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post New Roadmap - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Post New Roadmap</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="form-container-wrapper">
+            <div class="form-header">
+                <h1>Create Career Roadmap</h1>
+                <p>Fill in the details to post a new career roadmap for students</p>
+            </div>
+
+            <form id="roadmap-form" class="roadmap-form" onsubmit="submitRoadmap(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" name="title" required>
+                        <small>e.g., "Full Stack Web Development", "Data Science Career Path"</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Business">Business</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Government">Government</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="5" required></textarea>
+                    <small>Provide detailed information about the roadmap and what students will learn</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="skills">Skills Covered *</label>
+                        <input type="text" id="skills" name="skills" required>
+                        <small>Comma-separated skills (e.g., "JavaScript, React, Node.js, MongoDB")</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Education Level Required *</label>
+                        <select id="education" name="education" required>
+                            <option value="">Select Education Level</option>
+                            <option value="High School">High School</option>
+                            <option value="Associate Degree">Associate Degree</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="Any">Any</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty Level</label>
+                        <select id="difficulty" name="difficulty">
+                            <option value="">Select Difficulty</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Estimated Duration</label>
+                        <input type="text" id="duration" name="duration">
+                        <small>e.g., "6 months", "1 year" (optional)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="steps">Roadmap Steps *</label>
+                    <textarea id="steps" name="steps" rows="8" required></textarea>
+                    <small>Enter each step on a new line. These will guide students through their learning journey.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="resources">Additional Resources</label>
+                    <textarea id="resources" name="resources" rows="4"></textarea>
+                    <small>Links, books, courses, or other helpful resources (optional)</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="resetForm()" class="reset-btn">Reset Form</button>
+                    <button type="submit" class="submit-btn">Post Roadmap</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/roadmaps.js"></script>
+</body>
+</html>

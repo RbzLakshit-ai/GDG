@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio Designer</title>
+    <link rel="stylesheet" href="css/portstyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1><i class="fas fa-palette"></i> Professional Portfolio Designer</h1>
+            <p>Create your stunning portfolio in minutes</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <span class="progress-text" id="progressText">Step 1 of 10</span>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container" id="formContainer">
+            <!-- Question 1: Full Name -->
+            <div class="question-step active" id="step1">
+                <div class="question-content">
+                    <h2><i class="fas fa-user"></i> What is your full name?</h2>
+                    <p class="question-description">Enter your name as you'd like it to appear on your professional portfolio</p>
+                    <div class="input-group">
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2: Personal Bio -->
+            <div class="question-step" id="step2">
+                <div class="question-content">
+                    <h2><i class="fas fa-info-circle"></i> Can you provide a brief personal bio?</h2>
+                    <p class="question-description">Tell us about yourself in 2-3 sentences</p>
+                    <div class="input-group">
+                        <textarea id="personalBio" placeholder="Write a brief description about yourself, your passions, and what drives you professionally..." rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3: Educational Background -->
+            <div class="question-step" id="step3">
+                <div class="question-content">
+                    <h2><i class="fas fa-graduation-cap"></i> What is your educational background?</h2>
+                    <p class="question-description">Include degrees, institutions, and years of graduation</p>
+                    <div class="education-container" id="educationContainer">
+                        <div class="education-item">
+                            <div class="input-row">
+                                <input type="text" placeholder="Degree (e.g., Bachelor of Science)" class="degree">
+                                <input type="text" placeholder="Institution" class="institution">
+                            </div>
+                            <div class="input-row">
+                                <input type="text" placeholder="Field of Study" class="field">
+                                <input type="number" placeholder="Year" class="year" min="1950" max="2030">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addEducation()">
+                        <i class="fas fa-plus"></i> Add Another Education
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 4: Work Experience -->
+            <div class="question-step" id="step4">
+                <div class="question-content">
+                    <h2><i class="fas fa-briefcase"></i> Can you describe your work experience?</h2>
+                    <p class="question-description">Include job titles, companies, and dates of employment</p>
+                    <div class="experience-container" id="experienceContainer">
+                        <div class="experience-item">
+                            <div class="input-row">
+                                <input type="text" placeholder="Job Title" class="jobTitle">
+                                <input type="text" placeholder="Company" class="company">
+                            </div>
+                            <div class="input-row">
+                                <input type="text" placeholder="Start Date (e.g., Jan 2020)" class="startDate">
+                                <input type="text" placeholder="End Date (or 'Present')" class="endDate">
+                            </div>
+                            <textarea placeholder="Brief description of your role and achievements..." class="jobDescription" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> Add Another Experience
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 5: Skills -->
+            <div class="question-step" id="step5">
+                <div class="question-content">
+                    <h2><i class="fas fa-cogs"></i> What are your primary skills and areas of expertise?</h2>
+                    <p class="question-description">List your technical and professional skills</p>
+                    <div class="input-group">
+                        <input type="text" id="skillsInput" placeholder="Type a skill and press Enter">
+                        <div class="skills-tags" id="skillsTags"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 6: Services -->
+            <div class="question-step" id="step6">
+                <div class="question-content">
+                    <h2><i class="fas fa-handshake"></i> Do you offer any specific services?</h2>
+                    <p class="question-description">Describe the services you provide (e.g., UI/UX design, web development)</p>
+                    <div class="services-container" id="servicesContainer">
+                        <div class="service-item">
+                            <div class="input-row">
+                                <input type="text" placeholder="Service Name" class="serviceName">
+                                <input type="text" placeholder="Price Range (optional)" class="servicePrice">
+                            </div>
+                            <textarea placeholder="Service description..." class="serviceDescription" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addService()">
+                        <i class="fas fa-plus"></i> Add Another Service
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 7: Projects -->
+            <div class="question-step" id="step7">
+                <div class="question-content">
+                    <h2><i class="fas fa-project-diagram"></i> Have you completed any notable projects?</h2>
+                    <p class="question-description">Provide brief descriptions of your key projects</p>
+                    <div class="projects-container" id="projectsContainer">
+                        <div class="project-item">
+                            <div class="input-row">
+                                <input type="text" placeholder="Project Name" class="projectName">
+                                <input type="url" placeholder="Project URL (optional)" class="projectUrl">
+                            </div>
+                            <textarea placeholder="Project description and technologies used..." class="projectDescription" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="add-more-btn" onclick="addProject()">
+                        <i class="fas fa-plus"></i> Add Another Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 8: Contact Information -->
+            <div class="question-step" id="step8">
+                <div class="question-content">
+                    <h2><i class="fas fa-address-book"></i> What contact information would you like to include?</h2>
+                    <p class="question-description">Provide your professional contact details</p>
+                    <div class="contact-grid">
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-phone"></i> Phone</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fab fa-linkedin"></i> LinkedIn</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fab fa-github"></i> GitHub</label>
+                            <input type="url" id="github" placeholder="https://github.com/yourusername">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-globe"></i> Website</label>
+                            <input type="url" id="website" placeholder="https://yourwebsite.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                            <input type="text" id="location" placeholder="City, Country">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 9: Color Scheme -->
+            <div class="question-step" id="step9">
+                <div class="question-content">
+                    <h2><i class="fas fa-palette"></i> Do you have any preferences for the color scheme or style?</h2>
+                    <p class="question-description">Choose a color theme and overall style for your portfolio</p>
+                    
+                    <div class="style-selection">
+                        <h3>Color Themes</h3>
+                        <div class="color-themes">
+                            <div class="color-theme" data-theme="modern-blue">
+                                <div class="theme-preview">
+                                    <div class="color-swatch" style="background: #2563eb;"></div>
+                                    <div class="color-swatch" style="background: #1e40af;"></div>
+                                    <div class="color-swatch" style="background: #1d4ed8;"></div>
+                                </div>
+                                <span>Modern Blue</span>
+                            </div>
+                            <div class="color-theme" data-theme="elegant-purple">
+                                <div class="theme-preview">
+                                    <div class="color-swatch" style="background: #7c3aed;"></div>
+                                    <div class="color-swatch" style="background: #6d28d9;"></div>
+                                    <div class="color-swatch" style="background: #5b21b6;"></div>
+                                </div>
+                                <span>Elegant Purple</span>
+                            </div>
+                            <div class="color-theme" data-theme="professional-gray">
+                                <div class="theme-preview">
+                                    <div class="color-swatch" style="background: #374151;"></div>
+                                    <div class="color-swatch" style="background: #4b5563;"></div>
+                                    <div class="color-swatch" style="background: #6b7280;"></div>
+                                </div>
+                                <span>Professional Gray</span>
+                            </div>
+                            <div class="color-theme" data-theme="creative-teal">
+                                <div class="theme-preview">
+                                    <div class="color-swatch" style="background: #0891b2;"></div>
+                                    <div class="color-swatch" style="background: #0e7490;"></div>
+                                    <div class="color-swatch" style="background: #155e75;"></div>
+                                </div>
+                                <span>Creative Teal</span>
+                            </div>
+                        </div>
+                        
+                        <h3>Portfolio Style</h3>
+                        <div class="style-options">
+                            <label class="style-option">
+                                <input type="radio" name="portfolioStyle" value="minimal" checked>
+                                <span>Minimal & Clean</span>
+                            </label>
+                            <label class="style-option">
+                                <input type="radio" name="portfolioStyle" value="creative">
+                                <span>Creative & Bold</span>
+                            </label>
+                            <label class="style-option">
+                                <input type="radio" name="portfolioStyle" value="corporate">
+                                <span>Corporate & Professional</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 10: Profile Photo -->
+            <div class="question-step" id="step10">
+                <div class="question-content">
+                    <h2><i class="fas fa-camera"></i> Upload your profile photo</h2>
+                    <p class="question-description">Upload a professional photo for your portfolio</p>
+                    
+                    <div class="photo-upload-container">
+                        <div class="photo-upload" id="photoUpload">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <small>PNG, JPG, JPEG up to 5MB</small>
+                            </div>
+                            <img id="photoPreview" class="photo-preview" style="display: none;">
+                            <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button type="button" class="nav-btn secondary" id="prevBtn" onclick="previousStep()" style="display: none;">
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button type="button" class="nav-btn primary" id="nextBtn" onclick="nextStep()">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+            <button type="button" class="nav-btn success" id="generateBtn" onclick="generatePortfolio()" style="display: none;">
+                <i class="fas fa-magic"></i> Generate Portfolio
+            </button>
+        </div>
+    </div>
+
+    <!-- Portfolio Preview Modal -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-eye"></i> Portfolio Preview</h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-actions">
+                    <button class="action-btn" onclick="downloadPDF()">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                    <button class="action-btn" onclick="downloadHTML()">
+                        <i class="fas fa-code"></i> Download HTML
+                    </button>
+                    <button class="action-btn" onclick="editPortfolio()">
+                        <i class="fas fa-edit"></i> Edit Information
+                    </button>
+                </div>
+                <div class="portfolio-preview" id="portfolioPreview">
+                    <!-- Generated portfolio will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/portscript.js"></script>
+</body>
+</html>

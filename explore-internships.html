@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Internships - Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Explore Internships</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="explore-container">
+            <div class="explore-header">
+                <h1>Find Your Perfect Internship</h1>
+                <p>Discover opportunities that match your skills and interests</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h3>Filter Internships</h3>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="skills-filter">Skills</label>
+                        <input type="text" id="skills-filter" placeholder="e.g., JavaScript, Python, Marketing">
+                        <small>Enter comma-separated skills</small>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Design">Design</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Research">Research</option>
+                            <option value="Content Writing">Content Writing</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="education-filter">Education</label>
+                        <select id="education-filter">
+                            <option value="">All Education Levels</option>
+                            <option value="High School">High School</option>
+                            <option value="Associate Degree">Associate Degree</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Any">Any</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="location-filter">Location</label>
+                        <input type="text" id="location-filter" placeholder="City, State or Remote">
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button onclick="applyFilters()" class="apply-btn">Apply Filters</button>
+                    <button onclick="resetFilters()" class="reset-btn">Reset</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h3>Available Internships (<span id="results-count">0</span>)</h3>
+                    <div class="sort-options">
+                        <select id="sort-by" onchange="sortInternships()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="title">Title A-Z</option>
+                            <option value="organisation">Organisation A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="internships-grid" class="internships-grid">
+                    <!-- Internships will be dynamically loaded here -->
+                    <div class="no-internships" id="no-internships">
+                        <h3>No internships found</h3>
+                        <p>Try adjusting your filters or check back later for new opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="application-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Apply for Internship</h2>
+                <span class="close" onclick="closeApplicationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="internship-summary">
+                    <h3 id="modal-internship-title"></h3>
+                    <p id="modal-organisation"></p>
+                </div>
+                <form id="application-form" onsubmit="submitApplication(event)">
+                    <div class="form-group">
+                        <label for="cover-letter">Cover Letter *</label>
+                        <textarea id="cover-letter" name="coverLetter" rows="6" required placeholder="Tell us why you're interested in this internship and what makes you a great candidate..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="relevant-experience">Relevant Experience</label>
+                        <textarea id="relevant-experience" name="relevantExperience" rows="4" placeholder="Describe any relevant projects, coursework, or experience (optional)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="availability">Availability</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select your availability</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Flexible">Flexible</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitApplication(event)" class="submit-btn">Submit Application</button>
+                <button onclick="closeApplicationModal()" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Internship Template -->
+    <template id="internship-template">
+        <div class="internship-card" data-internship-id="">
+            <div class="internship-header">
+                <h3 class="internship-title"></h3>
+                <span class="organisation"></span>
+                <div class="internship-badges">
+                    <span class="category-badge"></span>
+                    <span class="seats-badge">Available Seats: <span class="available-seats"></span></span>
+                </div>
+            </div>
+            
+            <div class="internship-content">
+                <p class="internship-description"></p>
+                
+                <div class="internship-details">
+                    <div class="detail-item">
+                        <strong>Skills Required:</strong>
+                        <span class="skills-list"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Education:</strong>
+                        <span class="education-req"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Location:</strong>
+                        <span class="location"></span>
+                    </div>
+                    <div class="detail-item duration-item" style="display: none;">
+                        <strong>Duration:</strong>
+                        <span class="duration"></span>
+                    </div>
+                    <div class="detail-item stipend-item" style="display: none;">
+                        <strong>Stipend:</strong>
+                        <span class="stipend"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="internship-footer">
+                <div class="internship-meta">
+                    <small class="posted-date">Posted: <span class="date"></span></small>
+                    <small class="deadline deadline-item" style="display: none;">Deadline: <span class="deadline-date"></span></small>
+                </div>
+                <button class="apply-btn" onclick="openApplicationModal()">Apply Now</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/explore-internships.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post New Internship - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Post New Internship</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="form-container-wrapper">
+            <div class="form-header">
+                <h1>Create Internship Opportunity</h1>
+                <p>Fill in the details to post a new internship for students</p>
+            </div>
+
+            <form id="internship-form" class="internship-form" onsubmit="submitInternshipWithClearance(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" name="title" required>
+                        <small>e.g., "Software Development Intern", "Marketing Intern"</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="organisation">Organisation *</label>
+                        <input type="text" id="organisation" name="organisation" required>
+                        <small>Company or organization name</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="5" required></textarea>
+                    <small>Provide detailed information about the internship role and responsibilities</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="skills">Skills Required *</label>
+                        <input type="text" id="skills" name="skills" required>
+                        <small>Comma-separated skills (e.g., "JavaScript, React, Node.js")</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Design">Design</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Research">Research</option>
+                            <option value="Content Writing">Content Writing</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="education">Education Required *</label>
+                        <select id="education" name="education" required>
+                            <option value="">Select Education Level</option>
+                            <option value="High School">High School</option>
+                            <option value="Associate Degree">Associate Degree</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Any">Any</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location *</label>
+                        <input type="text" id="location" name="location" required>
+                        <small>City, State/Country or "Remote"</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="seats">Available Seats *</label>
+                        <input type="number" id="seats" name="seats" min="1" required>
+                        <small>Number of available positions</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration</label>
+                        <input type="text" id="duration" name="duration">
+                        <small>e.g., "3 months", "6 months" (optional)</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stipend">Stipend</label>
+                        <input type="text" id="stipend" name="stipend">
+                        <small>Monthly stipend amount or "Unpaid" (optional)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="application-deadline">Application Deadline</label>
+                        <input type="date" id="application-deadline" name="applicationDeadline">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">Additional Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="3"></textarea>
+                    <small>Any additional requirements or qualifications (optional)</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="resetForm()" class="reset-btn">Reset Form</button>
+                    <button type="submit" class="submit-btn">Add Internship</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/internship.js"></script>
+</body>
+</html>

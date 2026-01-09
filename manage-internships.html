@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Internships - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Manage Internships</h2>
+            </div>
+            <div class="nav-actions">
+                <button onclick="goBack()" class="back-btn">Back to Dashboard</button>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="manage-container">
+            <div class="manage-header">
+                <h1>All Posted Internships</h1>
+                <p>View, edit, and manage all internship opportunities</p>
+            </div>
+
+            <!-- Filter and Actions Section -->
+            <div class="manage-controls">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="status-filter">Status:</label>
+                        <select id="status-filter" onchange="filterInternships()">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="category-filter">Category:</label>
+                        <select id="category-filter" onchange="filterInternships()">
+                            <option value="">All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Design">Design</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Research">Research</option>
+                            <option value="Content Writing">Content Writing</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <input type="text" id="search-filter" placeholder="Search internships..." onkeyup="filterInternships()">
+                    </div>
+                </div>
+                
+                <div class="action-controls">
+                    <button onclick="navigateTo('post-internship.html')" class="primary-btn">Post New Internship</button>
+                    <button onclick="exportInternships()" class="secondary-btn">Export Data</button>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3 id="total-count">0</h3>
+                        <p>Total Internships</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="active-count">0</h3>
+                        <p>Active</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="applications-count">0</h3>
+                        <p>Total Applications</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="filled-positions">0</h3>
+                        <p>Filled Positions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internships List -->
+            <div class="internships-section">
+                <div class="section-header">
+                    <h2>Internships (<span id="filtered-count">0</span>)</h2>
+                    <div class="sort-controls">
+                        <select id="sort-by" onchange="sortInternships()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="title">Title A-Z</option>
+                            <option value="applications">Most Applications</option>
+                            <option value="seats">Available Seats</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="internships-list" class="internships-list">
+                    <!-- Internships will be loaded here -->
+                </div>
+
+                <div id="no-internships" class="no-data" style="display: none;">
+                    <h3>No internships found</h3>
+                    <p>Try adjusting your filters or create a new internship.</p>
+                    <button onclick="navigateTo('post-internship.html')" class="primary-btn">Post New Internship</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>Edit Internship</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-form" onsubmit="updateInternship(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-title">Title *</label>
+                            <input type="text" id="edit-title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-organisation">Organisation *</label>
+                            <input type="text" id="edit-organisation" name="organisation" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-description">Description *</label>
+                        <textarea id="edit-description" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-skills">Skills Required *</label>
+                            <input type="text" id="edit-skills" name="skills" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-category">Category *</label>
+                            <select id="edit-category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Design">Design</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Research">Research</option>
+                                <option value="Content Writing">Content Writing</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-education">Education Required *</label>
+                            <select id="edit-education" name="education" required>
+                                <option value="">Select Education Level</option>
+                                <option value="High School">High School</option>
+                                <option value="Associate Degree">Associate Degree</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Any">Any</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-location">Location *</label>
+                            <input type="text" id="edit-location" name="location" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-seats">Total Seats *</label>
+                            <input type="number" id="edit-seats" name="seats" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-duration">Duration</label>
+                            <input type="text" id="edit-duration" name="duration">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-stipend">Stipend</label>
+                            <input type="text" id="edit-stipend" name="stipend">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-status">Status</label>
+                            <select id="edit-status" name="status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="expired">Expired</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-requirements">Additional Requirements</label>
+                        <textarea id="edit-requirements" name="requirements" rows="3"></textarea>
+                    </div>
+
+                    <input type="hidden" id="edit-internship-id" name="id">
+                </form>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" form="edit-form" class="submit-btn">Update Internship</button>
+                <button onclick="closeEditModal()" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Internship Card Template -->
+    <template id="internship-card-template">
+        <div class="internship-manage-card">
+            <div class="card-header">
+                <div class="card-title-section">
+                    <h3 class="internship-title"></h3>
+                    <p class="organisation"></p>
+                    <div class="badges">
+                        <span class="category-badge"></span>
+                        <span class="status-badge"></span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="view-btn" onclick="viewApplications()">
+                        <span class="applications-count">0</span> Applications
+                    </button>
+                    <button class="secondary-btn" onclick="editInternship()">Edit</button>
+                    <button class="reject-btn" onclick="deleteInternship()">Delete</button>
+                </div>
+            </div>
+            
+            <div class="card-content">
+                <p class="description"></p>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <strong>Skills:</strong>
+                        <span class="skills"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Location:</strong>
+                        <span class="location"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Education:</strong>
+                        <span class="education"></span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Seats:</strong>
+                        <span class="seats-info"></span>
+                    </div>
+                    <div class="detail-item duration-item" style="display: none;">
+                        <strong>Duration:</strong>
+                        <span class="duration"></span>
+                    </div>
+                    <div class="detail-item stipend-item" style="display: none;">
+                        <strong>Stipend:</strong>
+                        <span class="stipend"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <div class="posted-info">
+                    <small>Posted on <span class="posted-date"></span> by <span class="posted-by"></span></small>
+                </div>
+                <div class="quick-stats">
+                    <span class="stat">👁️ <span class="views">0</span> views</span>
+                    <span class="stat">📄 <span class="applications">0</span> applications</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/manage-internships.js"></script>
+</body>
+</html>
